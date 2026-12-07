@@ -43,6 +43,11 @@
             <input type="text" id="addStudentName" class="form-control" required>
         </div>
         <div class="mb-2">
+            <label for="addStudentPhone">Phone number:</label>
+            <input type="tel" id="addStudentPhone" class="form-control" maxlength="20"
+                   pattern="[0-9+ \-]*" title="Digits, spaces, + and - only">
+        </div>
+        <div class="mb-2">
             <label>Course Nr:</label>
             <input type="text" id="addStudentCourseNr" class="form-control" required placeholder="e.g. 5.26"
                    pattern="([1-9]|1[0-2])\.[0-9]{2}" title="Month.year, for example 1.25 or 11.26">
@@ -113,6 +118,11 @@
                     <div class="mb-2">
                         <label>Name:</label>
                         <input type="text" id="editStudentName" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <label for="editStudentPhone">Phone number:</label>
+                        <input type="tel" id="editStudentPhone" class="form-control" maxlength="20"
+                               pattern="[0-9+ \-]*" title="Digits, spaces, + and - only">
                     </div>
                     <div class="mb-2">
                         <label>Course Nr:</label>

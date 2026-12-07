@@ -9,8 +9,9 @@ public class Student {
     private boolean firstPayment;
     private boolean secondPayment;
     private String comment;
+    private String phone;
 
-    public Student(String name, String courseId, String instructorName, int hoursDone, int id, boolean firstPayment, boolean secondPayment, String comment) {
+    public Student(String name, String courseId, String instructorName, int hoursDone, int id, boolean firstPayment, boolean secondPayment, String comment, String phone) {
         this.name = name;
         this.courseId = courseId;
         this.instructorName = instructorName;
@@ -19,6 +20,15 @@ public class Student {
         this.firstPayment = firstPayment;
         this.secondPayment = secondPayment;
         this.comment = comment;
+        this.phone = phone;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
     public String getComment() {

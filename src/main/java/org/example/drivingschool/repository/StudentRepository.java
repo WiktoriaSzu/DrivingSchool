@@ -27,7 +27,8 @@ public class StudentRepository {
                     rs.getInt("id"),
                     rs.getBoolean("first_Payment"),
                     rs.getBoolean("second_Payment"),
-                    rs.getString("comment")
+                    rs.getString("comment"),
+                    rs.getString("phone")
             );
 
     public List<Student> getAllStudents() {
@@ -42,13 +43,13 @@ public class StudentRepository {
     }
 
     public int createStudent(Student student) {
-        String sql = "INSERT INTO students (name, courseId, instructorName, hoursDone, first_Payment, second_Payment) VALUES (?, ?, ?, ?, ?, ?) RETURNING id";
-        return jdbcTemplate.queryForObject(sql, Integer.class, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment());
+        String sql = "INSERT INTO students (name, courseId, instructorName, hoursDone, first_Payment, second_Payment, phone) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id";
+        return jdbcTemplate.queryForObject(sql, Integer.class, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), student.getPhone());
     }
 
     public int updateStudent(int id, Student student) {
-        String sql = "UPDATE students SET name = ?, courseId = ?, instructorName = ?, hoursDone = ?, first_Payment = ?, second_Payment = ?  WHERE id = ?";
-        return jdbcTemplate.update(sql, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), id);
+        String sql = "UPDATE students SET name = ?, courseId = ?, instructorName = ?, hoursDone = ?, first_Payment = ?, second_Payment = ?, phone = ? WHERE id = ?";
+        return jdbcTemplate.update(sql, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), student.getPhone(), id);
     }
 
     // Kept apart from updateStudent so that editing a student never overwrites the comment.

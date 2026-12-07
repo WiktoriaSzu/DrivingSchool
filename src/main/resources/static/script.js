@@ -200,6 +200,7 @@ function loadStudents(){
             );
 
             row.data("comment", student.comment);
+            row.data("phone", student.phone);
             showCommentState(row);
             tableBody.append(row);
         });
@@ -228,8 +229,9 @@ function loadInstructors(){
 }
 
 
-export function updateStudentModalFields(id, name, courseId, instructorName, hoursDone, firstPayment, secondPayment) {
+export function updateStudentModalFields(id, name, courseId, instructorName, hoursDone, firstPayment, secondPayment, phone) {
     $("#editStudentId").val(id);
+    $("#editStudentPhone").val(phone ?? "");
     $("#editStudentName").val(name);
     $("#editStudentCourseNr").val(courseId);
     $("#editStudentInstructor").val(instructorName);
@@ -245,6 +247,7 @@ export function handleEditStudentSubmit(event) {
     const addHours = Number($("#editStudentAddHours").val());
     const studentData = {
         name: $("#editStudentName").val(),
+        phone: $("#editStudentPhone").val().trim(),
         courseId: $("#editStudentCourseNr").val(),
         instructorName: $("#editStudentInstructor").val(),
         hoursDone: Number($("#editStudentHoursDone").val()) + addHours,
@@ -277,7 +280,8 @@ export function handleEditStudentSubmit(event) {
             studentData.instructorName,
             studentData.hoursDone,
             studentData.firstPayment,
-            studentData.secondPayment
+            studentData.secondPayment,
+            studentData.phone
         );
 
 
@@ -307,6 +311,7 @@ export function handleCreateStudentSubmit(event) {
     const studentId = $("#addStudentId").val();
     const studentData = {
         name: $("#addStudentName").val(),
+        phone: $("#addStudentPhone").val().trim(),
         courseId: $("#addStudentCourseNr").val(),
         instructorName: $("#addStudentInstructor").val(),
         hoursDone: Number($("#addStudentHoursDone").val()),
@@ -394,7 +399,8 @@ $("#studentTable").on("click", ".edit-student", function () {
         row.data("instructor-name"),
         row.data("hours-done"),
         row.data("first-payment"),
-        row.data("second-payment")
+        row.data("second-payment"),
+        row.data("phone")
     );
     loadStudentHistory(row.data("id")); // load history when edit opens
 });
