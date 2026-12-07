@@ -25,7 +25,7 @@ export function searchName() {
     for (i = 0; i < tr.length; i++) {
         td = tr[i].getElementsByTagName("td")[0];
         if (td) {
-            txtValue = td.textContent || td.innerText;
+            txtValue = tr[i].getAttribute("data-name") ?? "";
             if (txtValue.toUpperCase().indexOf(filter) > -1) {
                 tr[i].style.display = "";
             } else {
@@ -201,6 +201,12 @@ function loadStudents(){
 
             row.data("comment", student.comment);
             row.data("phone", student.phone);
+            row.data("exam-ready", student.examReady);
+            if (student.examReady) {
+                row.find(".name-cell").append(
+                    $("<span>").addClass("badge text-bg-success exam-mark").attr("title", "Ready for driving exam").text("Exam")
+                );
+            }
             showCommentState(row);
             tableBody.append(row);
         });
@@ -229,7 +235,8 @@ function loadInstructors(){
 }
 
 
-export function updateStudentModalFields(id, name, courseId, instructorName, hoursDone, firstPayment, secondPayment, phone) {
+export function updateStudentModalFields(id, name, courseId, instructorName, hoursDone, firstPayment, secondPayment, phone, examReady) {
+    $("#editExamReady").prop("checked", examReady);
     $("#editStudentId").val(id);
     $("#editStudentPhone").val(phone ?? "");
     $("#editStudentName").val(name);
@@ -253,6 +260,7 @@ export function handleEditStudentSubmit(event) {
         hoursDone: Number($("#editStudentHoursDone").val()) + addHours,
         firstPayment: $("#editFirstPayment").is(":checked"),
         secondPayment: $("#editSecondPayment").is(":checked"),
+        examReady: $("#editExamReady").is(":checked"),
     };
 
     saveStudent(studentData, studentId, () => {
@@ -281,7 +289,8 @@ export function handleEditStudentSubmit(event) {
             studentData.hoursDone,
             studentData.firstPayment,
             studentData.secondPayment,
-            studentData.phone
+            studentData.phone,
+            studentData.examReady
         );
 
 
@@ -400,7 +409,8 @@ $("#studentTable").on("click", ".edit-student", function () {
         row.data("hours-done"),
         row.data("first-payment"),
         row.data("second-payment"),
-        row.data("phone")
+        row.data("phone"),
+        row.data("exam-ready")
     );
     loadStudentHistory(row.data("id")); // load history when edit opens
 });

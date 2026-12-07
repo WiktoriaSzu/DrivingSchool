@@ -17,7 +17,8 @@ CREATE TABLE students (
     first_payment BOOLEAN NOT NULL DEFAULT FALSE,
     second_payment BOOLEAN NOT NULL DEFAULT FALSE,
     comment VARCHAR(500),
-    phone VARCHAR(20)
+    phone VARCHAR(20),
+    exam_ready BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE UNIQUE INDEX students_id_uidx ON students (id);

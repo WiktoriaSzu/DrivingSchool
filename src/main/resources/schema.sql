@@ -7,7 +7,8 @@ CREATE TABLE IF NOT EXISTS students (
     first_payment BOOLEAN NOT NULL DEFAULT FALSE,
     second_payment BOOLEAN NOT NULL DEFAULT FALSE,
     comment VARCHAR(500),
-    phone VARCHAR(20)
+    phone VARCHAR(20),
+    exam_ready BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 ALTER TABLE students
@@ -18,7 +19,8 @@ ALTER TABLE students
     ADD COLUMN IF NOT EXISTS first_payment BOOLEAN NOT NULL DEFAULT FALSE,
     ADD COLUMN IF NOT EXISTS second_payment BOOLEAN NOT NULL DEFAULT FALSE,
     ADD COLUMN IF NOT EXISTS comment VARCHAR(500),
-    ADD COLUMN IF NOT EXISTS phone VARCHAR(20);
+    ADD COLUMN IF NOT EXISTS phone VARCHAR(20),
+    ADD COLUMN IF NOT EXISTS exam_ready BOOLEAN NOT NULL DEFAULT FALSE;
 
 -- Course numbers are month.year text, e.g. 5.26. Old numeric values are kept as text.
 ALTER TABLE students

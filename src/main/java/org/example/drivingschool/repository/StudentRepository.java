@@ -28,7 +28,8 @@ public class StudentRepository {
                     rs.getBoolean("first_Payment"),
                     rs.getBoolean("second_Payment"),
                     rs.getString("comment"),
-                    rs.getString("phone")
+                    rs.getString("phone"),
+                    rs.getBoolean("exam_ready")
             );
 
     public List<Student> getAllStudents() {
@@ -48,8 +49,8 @@ public class StudentRepository {
     }
 
     public int updateStudent(int id, Student student) {
-        String sql = "UPDATE students SET name = ?, courseId = ?, instructorName = ?, hoursDone = ?, first_Payment = ?, second_Payment = ?, phone = ? WHERE id = ?";
-        return jdbcTemplate.update(sql, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), student.getPhone(), id);
+        String sql = "UPDATE students SET name = ?, courseId = ?, instructorName = ?, hoursDone = ?, first_Payment = ?, second_Payment = ?, phone = ?, exam_ready = ? WHERE id = ?";
+        return jdbcTemplate.update(sql, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), student.getPhone(), student.isExamReady(), id);
     }
 
     // Kept apart from updateStudent so that editing a student never overwrites the comment.

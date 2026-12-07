@@ -135,3 +135,11 @@
 .comment-button.has-comment svg {
     fill: currentColor;
 }
+
+/* Small enough to sit beside the name without making the row taller. */
+.badge.exam-mark {
+    margin-left: 4px;
+    padding: 2px 4px;
+    font-size: 0.65rem;
+    vertical-align: middle;
+}
