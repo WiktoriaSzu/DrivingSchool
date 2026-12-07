@@ -1,4 +1,4 @@
-import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor} from "./api.js";
+import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor, saveStudentComment} from "./api.js";
 
 loadInstructors();
 
@@ -142,6 +142,25 @@ function createTextCell(value, rowClass = "") {
         .text(value ?? "");
 }
 
+// Speech bubble: a grey outline without a comment, filled blue with one (see styles.css).
+const commentIcon = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">' +
+    '<path d="M2 2.5h12v8.5H7.5L4 14v-3H2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+
+function createCommentButton() {
+    return $("<button>")
+        .attr("type", "button")
+        .addClass("comment-button")
+        .html(commentIcon);
+}
+
+function showCommentState(row) {
+    const hasComment = Boolean(row.data("comment"));
+    const label = hasComment ? "View or edit comment" : "Add comment";
+    row.find(".comment-button")
+        .toggleClass("has-comment", hasComment)
+        .attr({title: label, "aria-label": label});
+}
+
 function createActionCell(rowClass = "") {
     return $("<td>")
         .addClass("action-cell")
@@ -173,13 +192,15 @@ function loadStudents(){
                 .attr("data-second-payment", student.secondPayment);
 
             row.append(
-                createTextCell(student.name, rowClass),
+                createTextCell(student.name, rowClass).addClass("name-cell").append(createCommentButton()),
                 createTextCell(student.courseId, rowClass),
                 createTextCell(student.instructorName, rowClass),
                 createTextCell(student.hoursDone, rowClass),
                 createActionCell(rowClass)
             );
 
+            row.data("comment", student.comment);
+            showCommentState(row);
             tableBody.append(row);
         });
     });
@@ -332,6 +353,32 @@ export function toggleStudentFormButtons(isEditing) {
     $("#createStudentButton").toggleClass("d-none", isEditing);
     $("#updateStudentButton").toggleClass("d-none", !isEditing);
 }
+
+// Student comments
+
+let commentedRow;
+
+$("#studentTable").on("click", ".comment-button", function () {
+    commentedRow = $(this).closest("tr");
+    $("#commentModalTitle").text(`Comment about ${commentedRow.attr("data-name")}`);
+    $("#studentComment").val(commentedRow.data("comment") ?? "");
+    $("#commentModal").modal("show");
+});
+
+$("#commentModal").on("shown.bs.modal", () => $("#studentComment").trigger("focus"));
+
+$("#commentForm").on("submit", function (event) {
+    event.preventDefault();
+    const row = commentedRow;
+    const comment = $("#studentComment").val().trim();
+
+    saveStudentComment(row.data("id"), comment, () => {
+        // Update only this row, so the current search and sorting stay as they are.
+        row.data("comment", comment);
+        showCommentState(row);
+        $("#commentModal").modal("hide");
+    });
+});
 
 // Instructor history part
 

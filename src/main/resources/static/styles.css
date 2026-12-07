@@ -110,3 +110,28 @@
     box-shadow: 0 0 0 3px rgba(230, 170, 50, 0.3);
     border-color: #e6aa32;
 }
+
+.name-cell {
+    white-space: nowrap;
+}
+
+.comment-button {
+    border: none;
+    background: none;
+    padding: 0;
+    margin-left: 8px;
+    vertical-align: middle;
+    color: #adb5bd;
+}
+
+.comment-button svg {
+    fill: none;
+}
+
+.comment-button.has-comment {
+    color: #0d6efd;
+}
+
+.comment-button.has-comment svg {
+    fill: currentColor;
+}

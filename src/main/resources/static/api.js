@@ -85,3 +85,17 @@ export function deleteInstructor(instructorName, callback) {
         }
     });
 }
+
+export function saveStudentComment(id, comment, callback) {
+    $.ajax({
+        url: `${apiBaseUrl}/${id}/comment`,
+        method: "PUT",
+        contentType: "application/json",
+        data: JSON.stringify({comment}),
+        success: callback,
+        error: function (xhr) {
+            console.error("Failed to save comment:", xhr.responseText);
+            alert("The comment could not be saved.");
+        }
+    });
+}

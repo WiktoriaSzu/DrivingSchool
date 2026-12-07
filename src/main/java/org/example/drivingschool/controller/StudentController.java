@@ -70,6 +70,17 @@ public class StudentController {
         return ResponseEntity.ok("Student updated successfully!");
     }
 
+    @PutMapping("/{id}/comment")
+    public ResponseEntity<String> updateComment(@PathVariable int id, @RequestBody Map<String, String> body) {
+        String comment = body.get("comment");
+        // A blank comment is stored as no comment, which turns the icon grey again.
+        int updatedRows = repository.updateComment(id, comment == null || comment.isBlank() ? null : comment.strip());
+        if (updatedRows == 0) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok("Comment saved successfully!");
+    }
+
     @PutMapping("/{id}/hours")
     public ResponseEntity<String> addHours(
         @PathVariable int id,

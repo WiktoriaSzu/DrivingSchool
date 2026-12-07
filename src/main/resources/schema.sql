@@ -5,7 +5,8 @@ CREATE TABLE IF NOT EXISTS students (
     instructorname VARCHAR(50),
     hoursdone INTEGER NOT NULL DEFAULT 0,
     first_payment BOOLEAN NOT NULL DEFAULT FALSE,
-    second_payment BOOLEAN NOT NULL DEFAULT FALSE
+    second_payment BOOLEAN NOT NULL DEFAULT FALSE,
+    comment VARCHAR(500)
 );
 
 ALTER TABLE students
@@ -14,7 +15,8 @@ ALTER TABLE students
     ADD COLUMN IF NOT EXISTS instructorname VARCHAR(50),
     ADD COLUMN IF NOT EXISTS hoursdone INTEGER NOT NULL DEFAULT 0,
     ADD COLUMN IF NOT EXISTS first_payment BOOLEAN NOT NULL DEFAULT FALSE,
-    ADD COLUMN IF NOT EXISTS second_payment BOOLEAN NOT NULL DEFAULT FALSE;
+    ADD COLUMN IF NOT EXISTS second_payment BOOLEAN NOT NULL DEFAULT FALSE,
+    ADD COLUMN IF NOT EXISTS comment VARCHAR(500);
 
 -- Course numbers are month.year text, e.g. 5.26. Old numeric values are kept as text.
 ALTER TABLE students

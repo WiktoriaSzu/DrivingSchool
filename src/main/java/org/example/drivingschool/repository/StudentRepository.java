@@ -26,7 +26,8 @@ public class StudentRepository {
                     rs.getInt("hoursDone"),
                     rs.getInt("id"),
                     rs.getBoolean("first_Payment"),
-                    rs.getBoolean("second_Payment")
+                    rs.getBoolean("second_Payment"),
+                    rs.getString("comment")
             );
 
     public List<Student> getAllStudents() {
@@ -48,6 +49,11 @@ public class StudentRepository {
     public int updateStudent(int id, Student student) {
         String sql = "UPDATE students SET name = ?, courseId = ?, instructorName = ?, hoursDone = ?, first_Payment = ?, second_Payment = ?  WHERE id = ?";
         return jdbcTemplate.update(sql, student.getName(), student.getCourseId(), student.getInstructorName(), student.getHoursDone(), student.isFirstPayment(), student.isSecondPayment(), id);
+    }
+
+    // Kept apart from updateStudent so that editing a student never overwrites the comment.
+    public int updateComment(int id, String comment) {
+        return jdbcTemplate.update("UPDATE students SET comment = ? WHERE id = ?", comment, id);
     }
 
     @Transactional

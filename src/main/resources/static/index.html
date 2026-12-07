@@ -81,6 +81,23 @@
     </form>
 </div>
 </div>
+<div class="modal fade" id="commentModal" tabindex="-1" aria-labelledby="commentModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="commentForm" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="commentModalTitle">Comment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <textarea id="studentComment" class="form-control" rows="4" maxlength="500"
+                          placeholder="Write a comment.." aria-label="Comment"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-success">Save comment</button>
+            </div>
+        </form>
+    </div>
+</div>
 <div class="modal fade" id="studentsModal" tabindex="-1" aria-labelledby="studentsModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
