@@ -20,8 +20,8 @@ public class InstructorRepository {
     private static final RowMapper<Instructor> instructorRowMapper = (rs, rowNum) ->
             new Instructor(
                     rs.getString("instructorName"),
-                    rs.getString("description"),
-                    rs.getInt("carNr")
+                    rs.getString("comment"),
+                    rs.getString("carNr")
             );
 
     public List<Instructor> getAllInstructors() {
@@ -31,7 +31,7 @@ public class InstructorRepository {
 
     public List<Instructor> getInstructorByStudentName (String name) {
         String sql = """
-                SELECT instructor.instructorname, description, carnr FROM instructor\s
+                SELECT instructor.instructorname, comment, carnr FROM instructor\s
                 LEFT JOIN students
                 ON instructor.instructorname = students.instructorname
                 WHERE NAME = ?""";
@@ -39,8 +39,8 @@ public class InstructorRepository {
     }
 
     public void createInstructor(Instructor instructor) {
-        String sql = "INSERT INTO instructor (instructorName, description, carNr) VALUES (?, ?, ?)";
-        jdbcTemplate.update(sql, instructor.getInstructorName(), instructor.getDescription(), instructor.getCarNr());
+        String sql = "INSERT INTO instructor (instructorName, comment, carNr) VALUES (?, ?, ?)";
+        jdbcTemplate.update(sql, instructor.getInstructorName(), instructor.getComment(), instructor.getCarNr());
     }
     public Optional<Instructor> getInstructorById(String instructorName) {
         String sql = "SELECT * FROM instructor WHERE instructorname = ?";
@@ -49,8 +49,8 @@ public class InstructorRepository {
     }
 
     public int updateInstructor(String instructorName, Instructor instructor) {
-        String sql = "UPDATE instructor SET instructorName = ?, description = ?, carNr = ? WHERE instructorName = ?";
-        return jdbcTemplate.update(sql, instructor.getInstructorName(), instructor.getDescription(), instructor.getCarNr(), instructorName);
+        String sql = "UPDATE instructor SET instructorName = ?, comment = ?, carNr = ? WHERE instructorName = ?";
+        return jdbcTemplate.update(sql, instructor.getInstructorName(), instructor.getComment(), instructor.getCarNr(), instructorName);
     }
 
     public int deleteInstructor(String instructorName) {

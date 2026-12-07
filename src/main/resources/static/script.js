@@ -1,4 +1,4 @@
-import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors} from "./api.js";
+import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor} from "./api.js";
 
 loadInstructors();
 
@@ -7,6 +7,7 @@ function callback(){
     const displayStudentsButton = document.getElementById("fetchStudents");
     displayStudentsButton.addEventListener("click", loadStudents);
     document.getElementById("editStudentForm").addEventListener("submit", handleEditStudentSubmit);
+    document.getElementById("addInstructorForm").addEventListener("submit", handleCreateInstructorSubmit);
     loadStudents();
 }
 
@@ -83,6 +84,15 @@ const HoursDoneHeader = document.getElementById("HoursDone")
 CourseNrHeader.addEventListener("click", function () {sortColumn(1)});
 HoursDoneHeader.addEventListener("click", function () {sortColumn(3)});
 
+// Course numbers are month.year, so order by year first and then month. Other values go first.
+function sortValue(cell, n){
+    if (n !== 1) {
+        return parseFloat(cell.textContent);
+    }
+    const [month, year] = cell.textContent.split(".").map(Number);
+    return year === undefined ? 0 : year * 100 + month;
+}
+
 function sortColumn(n){
     let table, rows, switching, i, x, y, shouldSwitch, dir, switchcount = 0;
     table = document.getElementById("studentTable");
@@ -96,12 +106,12 @@ function sortColumn(n){
             x = rows[i].getElementsByTagName("td")[n];
             y = rows[i + 1].getElementsByTagName("td")[n];
             if (dir === "asc") {
-                if (parseFloat(x.innerHTML) > parseFloat(y.innerHTML)) {
+                if (sortValue(x, n) > sortValue(y, n)) {
                     shouldSwitch= true;
                     break;
                 }
             } else if (dir === "desc") {
-                if (parseFloat(x.innerHTML) < parseFloat(y.innerHTML)) {
+                if (sortValue(x, n) < sortValue(y, n)) {
                     shouldSwitch = true;
                     break;
                 }
@@ -184,7 +194,7 @@ function getStudentRowClass(student) {
 
 function loadInstructors(){
     getInstructors(function(responseData){
-        const formOptions = $("#addStudentInstructor");
+        const formOptions = $("#addStudentInstructor, #editStudentInstructor");
         formOptions.empty();
         responseData.forEach((instructor) => {
             formOptions.append(
@@ -254,6 +264,21 @@ export function handleEditStudentSubmit(event) {
 );
 }
 
+
+export function handleCreateInstructorSubmit(event) {
+    event.preventDefault();
+    const form = event.target;
+
+    createInstructor({
+        instructorName: $("#addInstructorName").val().trim(),
+        comment: $("#addInstructorComment").val(),
+        carNr: $("#addInstructorCarNr").val().trim(),
+    }, () => {
+        alert("Instructor added!");
+        form.reset();
+        loadInstructors();
+    });
+}
 
 export function handleCreateStudentSubmit(event) {
     event.preventDefault();

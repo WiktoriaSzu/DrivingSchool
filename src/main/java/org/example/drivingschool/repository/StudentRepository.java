@@ -21,7 +21,7 @@ public class StudentRepository {
     private static final RowMapper<Student> studentRowMapper = (rs, rowNum) ->
             new Student(
                     rs.getString("name"),
-                    rs.getInt("courseId"),
+                    rs.getString("courseId"),
                     rs.getString("instructorName"),
                     rs.getInt("hoursDone"),
                     rs.getInt("id"),

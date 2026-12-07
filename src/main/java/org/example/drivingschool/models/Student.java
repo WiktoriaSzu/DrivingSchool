@@ -2,14 +2,14 @@ package org.example.drivingschool.models;
 
 public class Student {
     private String name;
-    private int courseId;
+    private String courseId;
     private String instructorName;
     private int hoursDone;
     private int id;
     private boolean firstPayment;
     private boolean secondPayment;
 
-    public Student(String name, int courseId, String instructorName, int hoursDone, int id, boolean firstPayment, boolean secondPayment) {
+    public Student(String name, String courseId, String instructorName, int hoursDone, int id, boolean firstPayment, boolean secondPayment) {
         this.name = name;
         this.courseId = courseId;
         this.instructorName = instructorName;
@@ -35,11 +35,11 @@ public class Student {
         this.name = name;
     }
 
-    public int getCourseId() {
+    public String getCourseId() {
         return courseId;
     }
 
-    public void setCourseId(int courseId) {
+    public void setCourseId(String courseId) {
         this.courseId = courseId;
     }
 

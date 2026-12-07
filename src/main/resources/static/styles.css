@@ -64,7 +64,7 @@
     box-sizing: border-box;
 }
 
-#nameInput, #instructorInput, #courseNrInput {
+#nameInput, #instructorInput, #courseNrInput, #carNrInput {
     border-radius: 20px;
     border: 1.5px solid transparent;
     padding: 7px 15px;
@@ -90,7 +90,7 @@
     color: #2c5c3a;
 }
 
-#courseNrInput {
+#courseNrInput, #carNrInput {
     background-color: #fdf3e3;
     border-color: #f0cc8a;
     color: #7a5200;
@@ -106,7 +106,7 @@
     border-color: #50b46e;
 }
 
-#courseNrInput:focus {
+#courseNrInput:focus, #carNrInput:focus {
     box-shadow: 0 0 0 3px rgba(230, 170, 50, 0.3);
     border-color: #e6aa32;
 }

@@ -45,3 +45,43 @@ export function saveStudent (studentData, id, callback){
         success: callback
     });
 }
+
+export function createInstructor(instructorData, callback) {
+    $.ajax({
+        url: instructorsApiUrl,
+        method: "POST",
+        contentType: "application/json",
+        data: JSON.stringify(instructorData),
+        success: callback,
+        error: function (xhr) {
+            console.error("Failed to add instructor:", xhr.responseText);
+            alert("The instructor could not be added. Check that the name is not already taken.");
+        }
+    });
+}
+
+export function updateInstructor(instructorName, instructorData, callback) {
+    $.ajax({
+        url: `${instructorsApiUrl}/${encodeURIComponent(instructorName)}`,
+        method: "PUT",
+        contentType: "application/json",
+        data: JSON.stringify(instructorData),
+        success: callback,
+        error: function (xhr) {
+            console.error("Failed to update instructor:", xhr.responseText);
+            alert("The instructor could not be updated.");
+        }
+    });
+}
+
+export function deleteInstructor(instructorName, callback) {
+    $.ajax({
+        url: `${instructorsApiUrl}/${encodeURIComponent(instructorName)}`,
+        method: "DELETE",
+        success: callback,
+        error: function (xhr) {
+            console.error("Failed to delete instructor:", xhr.responseText);
+            alert("The instructor could not be deleted.");
+        }
+    });
+}

@@ -11,6 +11,7 @@
 </head>
 <body class="container mt-4">
 <h1>Driving School Management System</h1>
+<nav class="mb-3"><a href="instructors">Manage instructors</a></nav>
 <button id="fetchStudents" class="btn btn-primary">Load Students</button>
 <input type="text" id="nameInput" placeholder="Search for student.." title="Type in a name">
 <input type="text" id="instructorInput" placeholder="Search by instructor.." title="Type in an instructor">
@@ -43,15 +44,12 @@
         </div>
         <div class="mb-2">
             <label>Course Nr:</label>
-            <input type="number" id="addStudentCourseNr" class="form-control" required>
+            <input type="text" id="addStudentCourseNr" class="form-control" required placeholder="e.g. 5.26"
+                   pattern="([1-9]|1[0-2])\.[0-9]{2}" title="Month.year, for example 1.25 or 11.26">
         </div>
         <div class="mb-2">
             <label for="addStudentInstructor">Instructor:</label>
-            <select name="instructor" id="addStudentInstructor">
-                <option value="Gosia">Gosia</option>
-                <option value="Kasia">Kasia</option>
-                <option value="Andrzej">Andrzej</option>
-            </select>
+            <select name="instructor" id="addStudentInstructor" class="form-select" required></select>
         </div>
         <div class="mb-2">
             <label>Hours done:</label>
@@ -72,12 +70,12 @@
             <input type="text" id="addInstructorName" class="form-control" required>
         </div>
         <div class="mb-2">
-            <label>Description:</label>
-            <input type="text" id="addInstructorDescription" class="form-control" required>
+            <label>Comment:</label>
+            <input type="text" id="addInstructorComment" class="form-control" required>
         </div>
         <div class="mb-2">
             <label>Car Nr:</label>
-            <input type="number" id="addInstructorCarNr" class="form-control" required>
+            <input type="text" id="addInstructorCarNr" class="form-control" maxlength="20" required>
         </div>
         <button type="submit" id="addInstructorButton" class="btn btn-success mt-auto">Add Instructor</button>
     </form>
@@ -101,11 +99,12 @@
                     </div>
                     <div class="mb-2">
                         <label>Course Nr:</label>
-                        <input type="text" id="editStudentCourseNr" class="form-control">
+                        <input type="text" id="editStudentCourseNr" class="form-control" required placeholder="e.g. 5.26"
+                               pattern="([1-9]|1[0-2])\.[0-9]{2}" title="Month.year, for example 1.25 or 11.26">
                     </div>
                     <div class="mb-2">
-                        <label>Instructor:</label>
-                        <input type="text" id="editStudentInstructor" class="form-control">
+                        <label for="editStudentInstructor">Instructor:</label>
+                        <select id="editStudentInstructor" class="form-select" required></select>
                     </div>
                     <div class="mb-2">
                         <label>Hours done:</label>

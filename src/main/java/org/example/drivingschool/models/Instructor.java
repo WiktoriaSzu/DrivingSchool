@@ -2,12 +2,12 @@ package org.example.drivingschool.models;
 
 public class Instructor {
     private String instructorName;
-    private String description;
-    private int carNr;
+    private String comment;
+    private String carNr;
 
-    public Instructor(String instructorName, String description, int carNr) {
+    public Instructor(String instructorName, String comment, String carNr) {
         this.instructorName = instructorName;
-        this.description = description;
+        this.comment = comment;
         this.carNr = carNr;
     }
 
@@ -19,19 +19,19 @@ public class Instructor {
         this.instructorName = instructorName;
     }
 
-    public String getDescription() {
-        return description;
+    public String getComment() {
+        return comment;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
-    public int getCarNr() {
+    public String getCarNr() {
         return carNr;
     }
 
-    public void setCarNr(int carNr) {
+    public void setCarNr(String carNr) {
         this.carNr = carNr;
     }
 }
