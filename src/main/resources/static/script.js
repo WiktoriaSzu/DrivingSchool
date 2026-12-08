@@ -1,4 +1,5 @@
 import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor, saveStudentComment} from "./api.js";
+import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor, saveStudentComment, csrfToken} from "./api.js";
 
 loadInstructors();
 
@@ -270,7 +271,7 @@ export function handleEditStudentSubmit(event) {
     if (addHours > 0) {
         fetch("/api/instructor-history", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": csrfToken() },
             body: JSON.stringify({
                 studentId: Number(studentId),
                 instructorName: studentData.instructorName,
@@ -335,7 +336,7 @@ export function handleCreateStudentSubmit(event) {
         if (!studentId && studentData.hoursDone > 0) {    
         fetch("/api/instructor-history", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json", "X-XSRF-TOKEN": csrfToken() },
             body: JSON.stringify({
                 studentId: response.id,
                 instructorName: studentData.instructorName,

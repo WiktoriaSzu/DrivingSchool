@@ -19,6 +19,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -47,7 +53,7 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Map<String, Integer>> createStudent(@RequestBody Student student) {
+    public ResponseEntity<Map<String, Integer>> createStudent(@Valid @RequestBody Student student) {
         int id = repository.createStudent(student);
         return ResponseEntity.ok(Map.of("id", id));
     }
@@ -62,7 +68,7 @@ public class StudentController {
     }
 
     @PutMapping("/{Id}")
-    public ResponseEntity<String> updateStudent(@PathVariable int Id, @RequestBody Student student) {
+    public ResponseEntity<String> updateStudent(@PathVariable int Id, @Valid @RequestBody Student student) {
         int updatedRows = repository.updateStudent(Id, student);
         if (updatedRows == 0) {
             return ResponseEntity.notFound().build();
@@ -70,10 +76,13 @@ public class StudentController {
         return ResponseEntity.ok("Student updated successfully!");
     }
 
+        record CommentRequest(@Size(max = 500) String comment) {}
+
+    record AddHoursRequest(@NotNull @Min(1) @Max(500) Integer hours) {}
+
     @PutMapping("/{id}/comment")
-    public ResponseEntity<String> updateComment(@PathVariable int id, @RequestBody Map<String, String> body) {
-        String comment = body.get("comment");
-        // A blank comment is stored as no comment, which turns the icon grey again.
+    public ResponseEntity<String> updateComment(@PathVariable int id, @Valid @RequestBody CommentRequest body) {
+        String comment = body.comment();
         int updatedRows = repository.updateComment(id, comment == null || comment.isBlank() ? null : comment.strip());
         if (updatedRows == 0) {
             return ResponseEntity.notFound().build();
@@ -82,12 +91,8 @@ public class StudentController {
     }
 
     @PutMapping("/{id}/hours")
-    public ResponseEntity<String> addHours(
-        @PathVariable int id,
-        @RequestBody Map<String, Integer> body) {
-
-    repository.addHours(id, body.get("hours"));
-
-    return ResponseEntity.ok("Hours added successfully!");
+    public ResponseEntity<String> addHours(@PathVariable int id, @Valid @RequestBody AddHoursRequest body) {
+        repository.addHours(id, body.hours());
+        return ResponseEntity.ok("Hours added successfully!");
     }
 }

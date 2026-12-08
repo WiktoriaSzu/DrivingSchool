@@ -1,9 +1,20 @@
 package org.example.drivingschool.models;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 public class Student {
+
+    @NotBlank @Size(max = 50)
     private String name;
+    @NotNull @Pattern(regexp = "([1-9]|1[0-2])\\.[0-9]{2}")
     private String courseId;
+    @Size(max = 50)
     private String instructorName;
+    @Min(-50) @Max(500)
     private int hoursDone;
     private int id;
     private boolean firstPayment;

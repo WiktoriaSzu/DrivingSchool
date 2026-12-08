@@ -1,9 +1,17 @@
 package org.example.drivingschool.models;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
 public class InstructorHistory {
     private int history_id;
+    @Positive
     private int studentId;
+    @Size(max = 50)
     private String instructorName;
+    @Min(1) @Max(500)
     private int hours;
     
 

@@ -1,5 +1,4 @@
 package org.example.drivingschool.controller;
-
 import java.util.List;
 
 import org.example.drivingschool.models.InstructorHistory;
@@ -14,6 +13,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/instructor-history")
@@ -32,7 +33,7 @@ public class InstructorHistoryController {
     }
 
     @PostMapping
-    public ResponseEntity<String> createHistory(@RequestBody InstructorHistory history) {
+    public ResponseEntity<String> createHistory(@Valid @RequestBody InstructorHistory history) {
         int rows = InstructorHistoryRepository.createHistory(history);
         if (rows == 1) {
           return ResponseEntity.status(HttpStatus.CREATED).body("History created");  
@@ -41,7 +42,7 @@ public class InstructorHistoryController {
     }
 
     @PutMapping("/{historyId}")
-    public ResponseEntity<String> updateHistory(@PathVariable int historyId, @RequestBody InstructorHistory history) {
+    public ResponseEntity<String> updateHistory(@PathVariable int historyId, @Valid @RequestBody InstructorHistory history) {
         int rows = InstructorHistoryRepository.updateHistory(historyId, history);
         if (rows == 1) {
             return ResponseEntity.ok("History updated");

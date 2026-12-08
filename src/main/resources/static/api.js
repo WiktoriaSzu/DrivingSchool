@@ -1,6 +1,15 @@
 export const apiBaseUrl = "api/students";
 export const instructorsApiUrl = "api/instructor";
 
+export function csrfToken() {
+    const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
+    return match ? decodeURIComponent(match[1]) : "";
+}
+
+$.ajaxSetup({
+    beforeSend: (xhr) => xhr.setRequestHeader("X-XSRF-TOKEN", csrfToken())
+});
+
 export function getStudents(callback) {
     $.get(apiBaseUrl, callback);
 }
@@ -42,7 +51,8 @@ export function saveStudent (studentData, id, callback){
         type: method,
         contentType: "application/json",
         data: JSON.stringify(studentData),
-        success: callback
+        success: callback,
+        error: () => alert("The student could not be saved. Check the values you entered.")
     });
 }
 

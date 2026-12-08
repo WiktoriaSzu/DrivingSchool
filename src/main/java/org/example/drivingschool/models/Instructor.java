@@ -1,8 +1,15 @@
 package org.example.drivingschool.models;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 public class Instructor {
+
+    @NotBlank @Size(max = 50)
     private String instructorName;
+    @Size(max = 150)
     private String comment;
+    @NotBlank @Size(max = 20)
     private String carNr;
 
     public Instructor(String instructorName, String comment, String carNr) {
