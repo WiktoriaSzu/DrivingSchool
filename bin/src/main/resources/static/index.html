@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Driving School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+    <script type="module" src="script.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="container mt-4">
+<h1>Driving School Management System</h1>
+<button id="fetchStudents" class="btn btn-primary">Load Students</button>
+<input type="text" id="nameInput" placeholder="Search for student.." title="Type in a name">
+<input type="text" id="instructorInput" placeholder="Search by instructor.." title="Type in an instructor">
+<input type="text" id="courseNrInput" placeholder="Search by course number.." title="Type in a course number">
+<div class="table-scroll-container">
+<table class="table table-striped mt-3 mb-0">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th id="CourseNr">Course Nr</th>
+        <th>Instructor</th>
+        <th id="HoursDone">Hours done</th>
+        <th>Options</th>
+    </tr>
+    </thead>
+    <tbody id="studentTable">
+    <!-- Student data will be inserted here dynamically -->
+    </tbody>
+</table>
+</div>
+
+<div class="bottom-actions">
+<div class="action-box">
+    <h2>Add Student</h2>
+    <form id="addStudentForm">
+        <input type="hidden" id="addStudentId">
+        <div class="mb-2">
+            <label>Name:</label>
+            <input type="text" id="addStudentName" class="form-control" required>
+        </div>
+        <div class="mb-2">
+            <label>Course Nr:</label>
+            <input type="number" id="addStudentCourseNr" class="form-control" required>
+        </div>
+        <div class="mb-2">
+            <label for="addStudentInstructor">Instructor:</label>
+            <select name="instructor" id="addStudentInstructor">
+                <option value="Gosia">Gosia</option>
+                <option value="Kasia">Kasia</option>
+                <option value="Andrzej">Andrzej</option>
+            </select>
+        </div>
+        <div class="mb-2">
+            <label>Hours done:</label>
+            <input type="number" id="addStudentHoursDone" class="form-control" required>
+        </div>
+        <div class="mb-2 d-flex gap-4">
+            <div><label>First Payment:</label> <input type="checkbox" id="addFirstPayment"></div>
+            <div><label>Second Payment:</label> <input type="checkbox" id="addSecondPayment"></div>
+        </div>
+        <button type="submit" id="addStudentButton" class="btn btn-success mt-auto">Add Student</button>
+    </form>
+</div>
+<div class="action-box">
+    <h2>Add Instructor</h2>
+    <form id="addInstructorForm">
+        <div class="mb-2">
+            <label>Name:</label>
+            <input type="text" id="addInstructorName" class="form-control" required>
+        </div>
+        <div class="mb-2">
+            <label>Description:</label>
+            <input type="text" id="addInstructorDescription" class="form-control" required>
+        </div>
+        <div class="mb-2">
+            <label>Car Nr:</label>
+            <input type="number" id="addInstructorCarNr" class="form-control" required>
+        </div>
+        <button type="submit" id="addInstructorButton" class="btn btn-success mt-auto">Add Instructor</button>
+    </form>
+</div>
+</div>
+<div class="modal fade" id="studentsModal" tabindex="-1" aria-labelledby="studentsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Manage Students</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <hr>
+                <h6>Update Student</h6>
+                <form id="editStudentForm">
+                    <input type="hidden" id="editStudentId">
+                    <div class="mb-2">
+                        <label>Name:</label>
+                        <input type="text" id="editStudentName" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <label>Course Nr:</label>
+                        <input type="text" id="editStudentCourseNr" class="form-control">
+                    </div>
+                    <div class="mb-2">
+                        <label>Instructor:</label>
+                        <input type="text" id="editStudentInstructor" class="form-control">
+                    </div>
+                    <div class="mb-2">
+                        <label>Hours done:</label>
+                        <div class="d-flex gap-2 align-items-center">
+                            <input type="number" id="editStudentHoursDone" class="form-control w-50" readonly>
+                            <label class="mb-0 text-nowrap">Add hours:</label>
+                            <input type="number" id="editStudentAddHours" class="form-control w-50">
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label>First payment:</label>
+                        <input type="checkbox" id="editFirstPayment">
+                    </div>
+                    <div class="mb-2">
+                        <label>Second payment:</label>
+                        <input type="checkbox" id="editSecondPayment">
+                    </div>
+                    <div class="mt-3 d-flex gap-3 align-items-start">
+                        <button type="submit" id="updateStudentButton" class="btn btn-success d-none">
+                            Update Student
+                        </button>
+
+                    <div class="flex-grow-1">
+                        <h6 class="mb-2">Instructor history</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>History ID</th>
+                                        <th>Instructor</th>
+                                        <th>Hours</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="editStudentHistoryBody">
+                                  <tr>
+                                    <td colspan="3">No history loaded.</td>
+                                  </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
