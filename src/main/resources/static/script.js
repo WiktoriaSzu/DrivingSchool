@@ -1,4 +1,3 @@
-import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor, saveStudentComment} from "./api.js";
 import {getStudents, createStudent, deleteStudent, saveStudent, getInstructors, createInstructor, saveStudentComment, csrfToken} from "./api.js";
 
 loadInstructors();
